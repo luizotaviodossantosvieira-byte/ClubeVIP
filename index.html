@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClubeVIP - Ofertas & Vendedores</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding-bottom: 80px; }
+    
+    /* Topo e Urgência */
+    .top-bar { background: #dc2626; color: #fff; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; }
+    header { background: #1e293b; padding: 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    header h1 { font-size: 20px; color: #38bdf8; }
+    .badge-vip { background: #f59e0b; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+    /* Navegação por Abas */
+    .tabs { display: flex; background: #1e293b; margin: 12px; border-radius: 10px; overflow: hidden; }
+    .tab-btn { flex: 1; padding: 12px; border: none; background: transparent; color: #94a3b8; font-weight: bold; cursor: pointer; }
+    .tab-btn.active { background: #2563eb; color: #fff; }
+
+    .container { padding: 0 12px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards de Produto */
+    .card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid #334155; }
+    .tag-desconto { background: #16a34a; color: #fff; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 8px; }
+    .card h2 { font-size: 18px; margin-bottom: 6px; }
+    .desc { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .preco-antigo { text-decoration: line-through; color: #94a3b8; font-size: 13px; }
+    .preco-novo { font-size: 24px; font-weight: bold; color: #4ade80; margin-bottom: 12px; }
+
+    /* Botões */
+    .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; margin-top: 8px; }
+    .btn-whats { background: #22c55e; color: #052e16; }
+    .btn-pix { background: #38bdf8; color: #082f49; }
+    .btn-grupo { background: #f59e0b; color: #000; }
+    .btn-copiar { background: #334155; color: #fff; font-size: 13px; padding: 10px; }
+
+    /* Área do Vendedor */
+    .box-meta { background: linear-gradient(135deg, #1d4ed8, #1e40af); padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+    .copy-text { background: #0f172a; padding: 10px; border-radius: 8px; font-size: 13px; color: #e2e8f0; margin: 10px 0; border: 1px dashed #475569; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">🔥 OFERTA RELÂMPAGO: ÚLTIMAS UNIDADES COM DESCONTO HOJE!</div>
+
+  <header>
+    <h1>ClubeVIP</h1>
+    <span class="badge-vip">OFICIAL</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="abrirAba('ofertas', this)">🛒 Ofertas VIP</button>
+    <button class="tab-btn" onclick="abrirAba('vendedores', this)">💰 Área Vendedor</button>
+  </div>
+
+  <div class="container">
+    <!-- ABA 1: VITRINE DE VENDAS -->
+    <div id="ofertas" class="section active">
+      
+      <div class="card">
+        <span class="tag-desconto">40% OFF + ENVIO RÁPIDO</span>
+        <h2>Massageador Elétrico de Costas</h2>
+        <p class="desc">Alívio imediato para dores nas costas e pescoço. Portátil, recarregável e super potente.</p>
+        <div class="preco-antigo">De R$ 149,90</div>
+        <div class="preco-novo">Por R$ 89,90</div>
+        
+        <button class="btn btn-pix" onclick="copiarPix()">💠 Copiar Chave Pix (Pagamento Rápido)</button>
+        <a class="btn btn-whats" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20garantir%20o%20Massageador%20El%C3%A9trico%20na%20promo%C3%A7%C3%A3o%20do%20ClubeVIP!" target="_blank">📲 Finalizar Pedido no WhatsApp</a>
+      </div>
+
+      <div class="card">
+        <span class="tag-desconto">MAIS VENDIDO</span>
+        <h2>Kit Exclusivo ClubeVIP</h2>
+        <p class="desc">Oferta especial por tempo limitado para membros do grupo.</p>
+        <div class="preco-antigo">De R$ 99,90</div>
+        <div class="preco-novo">Por R$ 59,90</div>
+        
+        <button class="btn btn-pix" onclick="copiarPix()">💠 Copiar Chave Pix (Pagamento Rápido)</button>
+        <a class="btn btn-whats" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20comprar%20o%20Kit%20Exclusivo%20do%20ClubeVIP!" target="_blank">📲 Finalizar Pedido no WhatsApp</a>
+      </div>
+
+    </div>
+
+    <!-- ABA 2: GRUPO E FERRAMENTAS DE VENDEDORES -->
+    <div id="vendedores" class="section">
+      
+      <div class="box-meta">
+        <h2>🚀 Lucre com o ClubeVIP</h2>
+        <p style="font-size: 13px; margin-top: 6px;">Divulgue os produtos abaixo no seu Status e grupos. A cada venda fechada com seu código, você ganha comissão na hora!</p>
+        <a class="btn btn-grupo" href="https://chat.whatsapp.com/SEU_LINK_DO_GRUPO" target="_blank">👥 Entrar no Grupo VIP de Vendedores</a>
+      </div>
+
+      <div class="card">
+        <h3>📢 Texto Pronto para Postar (Status / Grupos)</h3>
+        <p style="font-size: 12px; color: #94a3b8;">Copie o texto abaixo e poste junto com a foto do produto:</p>
+        <div class="copy-text" id="textoDivulgacao">🔥 PROMOÇÃO RELÂMPAGO NO CLUBE VIP! 🔥
+Massageador Elétrico de Costas de R$ 149,90 por apenas R$ 89,90 hoje!
+Poucas unidades disponíveis. Me chama aqui agora para garantir o seu! 👇</div>
+        <button class="btn btn-copiar" onclick="copiarTexto()">📋 Copiar Texto de Venda</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function abrirAba(id, botao) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      botao.classList.add('active');
+    }
+
+    function copiarPix() {
+      const chavePix = "SUA-CHAVE-PIX-AQUI";
+      navigator.clipboard.writeText(chavePix);
+      alert("Chave Pix copiada! Agora cole no app do seu banco e envie o comprovante no WhatsApp.");
+    }
+
+    function copiarTexto() {
+      const texto = document.getElementById("textoDivulgacao").innerText;
+      navigator.clipboard.writeText(texto);
+      alert("Texto de divulgação copiado! Agora é só colar no WhatsApp ou Instagram.");
+    }
+  </script>
+
+</body>
+</html>
